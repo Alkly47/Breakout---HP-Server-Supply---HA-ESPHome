@@ -414,7 +414,7 @@ sensor:
         id(peak_amps_out).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(peak_amps_out).get_name().c_str();
+      const auto* sensor_name = id(peak_amps_out).get_log_name();
       auto& count = id(chksum_err)[0];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -422,10 +422,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -440,13 +440,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 16000) { // 250A max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -476,7 +476,7 @@ sensor:
         id(fan_speed).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(fan_speed).get_name().c_str();
+      const auto* sensor_name = id(fan_speed).get_log_name();
       auto& count = id(chksum_err)[1];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -484,10 +484,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -502,13 +502,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 30000) { // 30000rpm max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -538,7 +538,7 @@ sensor:
         id(temp1).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(temp1).get_name().c_str();
+      const auto* sensor_name = id(temp1).get_log_name();
       auto& count = id(chksum_err)[2];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -546,10 +546,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -564,13 +564,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 12000) { // 187.5C max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -600,7 +600,7 @@ sensor:
         id(temp2).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(temp2).get_name().c_str();
+      const auto* sensor_name = id(temp2).get_log_name();
       auto& count = id(chksum_err)[3];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -608,10 +608,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -626,13 +626,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 12000) { // 187.5C max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -659,7 +659,7 @@ sensor:
         id(power_out).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(power_out).get_name().c_str();
+      const auto* sensor_name = id(power_out).get_log_name();
       auto& count = id(chksum_err)[4];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -667,10 +667,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -685,13 +685,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 5000) { // 5000W max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -718,7 +718,7 @@ sensor:
         id(current_out).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(current_out).get_name().c_str();
+      const auto* sensor_name = id(current_out).get_log_name();
       auto& count = id(chksum_err)[5];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -726,10 +726,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -744,13 +744,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 16000) { // 250A max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -778,7 +778,7 @@ sensor:
         id(voltage_out).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(voltage_out).get_name().c_str();
+      const auto* sensor_name = id(voltage_out).get_log_name();
       auto& count = id(chksum_err)[6];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -786,10 +786,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -804,13 +804,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 8000) { // 31.4V max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -887,7 +887,7 @@ sensor:
         id(power_in).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(power_in).get_name().c_str();
+      const auto* sensor_name = id(power_in).get_log_name();
       auto& count = id(chksum_err)[7];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -895,10 +895,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -913,13 +913,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 5000) { // 5000W max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -946,7 +946,7 @@ sensor:
         id(current_in).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(current_in).get_name().c_str();
+      const auto* sensor_name = id(current_in).get_log_name();
       auto& count = id(chksum_err)[8];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -954,10 +954,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -972,13 +972,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 2048) { // 32A at 1/64A resolution - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -1005,7 +1005,7 @@ sensor:
         id(voltage_in).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(voltage_in).get_name().c_str();
+      const auto* sensor_name = id(voltage_in).get_log_name();
       auto& count = id(chksum_err)[9];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -1013,10 +1013,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];         
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -1031,13 +1031,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 12800) { // 400V max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -1071,7 +1071,7 @@ sensor:
         id(power_in_avg_1m).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(power_in_avg_1m).get_name().c_str();
+      const auto* sensor_name = id(power_in_avg_1m).get_log_name();
       auto& count = id(chksum_err)[7];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -1079,10 +1079,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -1097,13 +1097,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 5000) { // 5000W max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -1134,7 +1134,7 @@ sensor:
         id(power_in_avg_5m).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(power_in_avg_5m).get_name().c_str();
+      const auto* sensor_name = id(power_in_avg_5m).get_log_name();
       auto& count = id(chksum_err)[7];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -1142,10 +1142,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -1160,13 +1160,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 5000) { // 5000W max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
@@ -1197,7 +1197,7 @@ sensor:
         id(power_in_avg_15m).mark_failed();
         return NAN;
       }
-      const char* sensor_name = id(power_in_avg_15m).get_name().c_str();
+      const auto* sensor_name = id(power_in_avg_15m).get_log_name();
       auto& count = id(chksum_err)[7];
       auto limit = id(fail_limit);
       uint32_t rec = 0xFFFF;
@@ -1205,10 +1205,10 @@ sensor:
       uint8_t regCS = ((0xFF - (dataAddr + (id(addr_psu) << 1))) + 1) & 0xFF;
       uint8_t buffer[3];
       if (!id(psu_dev).write_byte(dataAddr, regCS) || !id(psu_dev).read_bytes_raw(buffer, 3)) {
-        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", sensor_name);
+        ESP_LOGE("HP_PSU", "[%s] I2C communication failed!", LOG_STR_ARG(sensor_name));
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
         }
         return {};
       }
@@ -1223,13 +1223,13 @@ sensor:
       auto x = (rec & 0x00FFFF);
       if (cs != 0 || x >= 5000) { // 5000W max - physically impossible; reject corrupted reads
         if (cs != 0) {
-          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", sensor_name, dataAddr, cs);
+          ESP_LOGE("HP_PSU", "[%s] Mismatch checksum. addr: 0x%02x, chk: 0x%02x", LOG_STR_ARG(sensor_name), dataAddr, cs);
         } else {
-          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", sensor_name, x);
+          ESP_LOGE("HP_PSU", "[%s] Implausible raw value 0x%04x. Rejecting.", LOG_STR_ARG(sensor_name), x);
         }
         if (++count > limit) {
           device_failed = true;
-          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", sensor_name);
+          ESP_LOGE("HP_PSU", "[%s] Repeat Errors: fail_limit reached. Disabling I2C attempts.", LOG_STR_ARG(sensor_name));
           }
         return {};
       }
