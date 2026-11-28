@@ -1308,6 +1308,7 @@ text_sensor:
 
   - platform: template
     name: "Spare Part Number"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[10];
@@ -1317,6 +1318,7 @@ text_sensor:
       return {};
   - platform: template
     name: "Date Code"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[8];
@@ -1326,6 +1328,7 @@ text_sensor:
       return {};
   - platform: template
     name: "Manufacturer"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[5];
@@ -1335,6 +1338,7 @@ text_sensor:
       return {};
   - platform: template
     name: "PSU Name"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[26];
@@ -1344,6 +1348,7 @@ text_sensor:
       return {};
   - platform: template
     name: "Option Kit Number"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[10];
@@ -1353,6 +1358,7 @@ text_sensor:
       return {};
   - platform: template
     name: "CT Barcode"
+    entity_category: diagnostic
     update_interval: 24h
     lambda: !lambda |-
       uint8_t data[14];
