@@ -226,6 +226,23 @@ script:
             
 sensor:
   - platform: template
+    name: "PMBus Active Error Count"
+    id: i2c_active_errors
+    icon: "mdi:alert-circle-outline"
+    entity_category: diagnostic
+    disabled_by_default: true
+    accuracy_decimals: 0
+    update_interval: 5s
+    filters:
+      - delta: 1
+    lambda: |-
+      int active = 0;
+      for (int i = 0; i < 10; i++) {
+        active += id(chksum_err)[i];
+      }
+      return active;
+      
+  - platform: template
     name: "Mix:Max Reset Timer"
     id: reset_timer_sensor
     unit_of_measurement: "s"
@@ -1306,6 +1323,29 @@ text_sensor:
       name: esp-SSID
       id: esp_SSID
 
+  - platform: template
+    name: "PMBus Failed Sensors"
+    id: i2c_failed_devices
+    icon: "mdi:chip"
+    entity_category: diagnostic
+    disabled_by_default: true
+    update_interval: 5s
+    filters:
+      - lambda: |-
+          static std::string last_val = "";
+          if (x == last_val) return {};
+          last_val = x;
+          return x;
+    lambda: |-
+      std::string failed = "";
+      for (int i = 0; i < 10; i++) {
+        if (id(dev_fail)[i]) {
+          if (!failed.empty()) failed += ", ";
+          failed += std::to_string(i);
+        }
+      }
+      return failed.empty() ? "OK" : "FAILED: [" + failed + "]";
+      
   - platform: template
     name: "Spare Part Number"
     entity_category: diagnostic
