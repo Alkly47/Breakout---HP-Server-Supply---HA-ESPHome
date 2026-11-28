@@ -1324,7 +1324,7 @@ text_sensor:
       id: esp_SSID
 
   - platform: template
-    name: "PMBus Failed Sensors"
+    name: "PMBus Sensor Status"
     id: i2c_failed_devices
     icon: "mdi:chip"
     entity_category: diagnostic
