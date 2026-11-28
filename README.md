@@ -1,10 +1,9 @@
 # Breakout---HP-Server-Supply---HA-ESPHome
 
 Firmware to integrate my [breakout board](https://alklydesigns.com/collections/hardware) into Home Assistant via ESPHome
-- Modified from the KCORES Open Source code found here:
-  https://github.com/KCORES/KCORES-CSPS-to-ATX-Converter/tree/main/Software
-
-This yaml creates a PMBus/i2c device compatible with my power supply breakout board and an attached SSD1306 OLED display. Built with Arduino Framework for ESP8266. (Currently untested on any ESP32 variants)
+- Modified from the KCORES Open Source code found [here](https://github.com/KCORES/KCORES-CSPS-to-ATX-Converter/tree/main/Software).
+  
+Creates a PMBus/i2c device compatible with my power supply breakout board and an attached SSD1306 OLED display. Built with Arduino Framework for ESP8266. (Currently untested on any ESP32 variants)
 
 Exposes: (All data comes from PSU except ADS1115, which is provided by the breakout board)
  - Embedded information about the PSU ("Name", Manufacturer, Date Code, "Spare Part" Number, "Option Kit" Number, and "CT" Barcode)
